@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Świat Komputerów</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+      border-bottom: 1px solid #00d4ff33;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, #00d4ff0a 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00d4ff, #7b2fff, #00d4ff);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+
+    header p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #8892a4;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      background: #111827;
+      border-bottom: 1px solid #1e2a3a;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #8892a4;
+      text-decoration: none;
+      padding: 18px 25px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s, border-bottom 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+
+    nav a:hover {
+      color: #00d4ff;
+      border-bottom: 3px solid #00d4ff;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    section {
+      margin-bottom: 80px;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    section h2 .icon {
+      font-size: 1.6rem;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #00d4ff, #7b2fff);
+      border-radius: 2px;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #1e2a3a;
+      border-radius: 16px;
+      padding: 30px;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #00d4ff55;
+      box-shadow: 0 20px 40px rgba(0, 212, 255, 0.08);
+    }
+
+    .card .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #8892a4;
+      font-size: 0.95rem;
+    }
+
+    .card .badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-blue { background: #00d4ff22; color: #00d4ff; border: 1px solid #00d4ff44; }
+    .badge-purple { background: #7b2fff22; color: #a855f7; border: 1px solid #7b2fff44; }
+    .badge-green { background: #00ff8822; color: #00e676; border: 1px solid #00ff8844; }
+    .badge-orange { background: #ff6b0022; color: #ff9800; border: 1px solid #ff6b0044; }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #00d4ff, #7b2fff, #00d4ff);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #00d4ff;
+      box-shadow: 0 0 12px #00d4ff;
+    }
+
+    .timeline-item .year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #00d4ff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      color: #8892a4;
+      font-size: 0.95rem;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #111827;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1e2a3a;
+    }
+
+    .specs-table th {
+      background: #1a2234;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #00d4ff;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .specs-table td {
+      padding: 15px 20px;
+      border-top: 1px solid #1e2a3a;
+      color: #c0c8d8;
+      font-size: 0.95rem;
+    }
+
+    .specs-table tr:hover td {
+      background: #1a2234;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .tip {
+      background: #111827;
+      border: 1px solid #1e2a3a;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .tip:hover {
+      border-color: #7b2fff55;
+    }
+
+    .tip .tip-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00d4ff, #7b2fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .tip h4 {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .tip p {
+      color: #8892a4;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: #111827;
+      border-top: 1px solid #1e2a3a;
+      text-align: center;
+      padding: 40px 20px;
+      color: #4a5568;
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: #00d4ff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Świat Komputerów</h1>
+    <p>Historia, budowa, rodzaje i porady — wszystko o komputerach w jednym miejscu</p>
+  </header>
+
+  <nav>
+    <a href="#komponenty">Komponenty</a>
+    <a href="#rodzaje">Rodzaje</a>
+    <a href="#historia">Historia</a>
+    <a href="#parametry">Parametry</a>
+    <a href="#porady">Porady</a>
+  </nav>
+
+  <main>
+
+    <section id="komponenty">
+      <h2><span class="icon">🔧</span> Główne komponenty</h2>
+      <div class="section-line"></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3>Procesor (CPU)</h3>
+          <p>Mózg komputera. Wykonuje obliczenia i zarządza pracą całego systemu. Mierzy się go w gigahercach (GHz) i liczbie rdzeni.</p>
+          <span class="badge badge-blue">Intel / AMD</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎮</div>
+          <h3>Karta graficzna (GPU)</h3>
+          <p>Odpowiada za renderowanie obrazu. Kluczowa w grach, grafice 3D oraz uczeniu maszynowym.</p>
+          <span class="badge badge-purple">NVIDIA / AMD</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">💾</div>
+          <h3>Pamięć RAM</h3>
+          <p>Tymczasowa pamięć operacyjna. Im więcej RAM, tym więcej programów można uruchomić jednocześnie.</p>
+          <span class="badge badge-green">DDR4 / DDR5</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">💿</div>
+          <h3>Dysk SSD / HDD</h3>
+          <p>Przechowuje system operacyjny, pliki i gry. SSD jest wielokrotnie szybszy od tradycyjnego HDD.</p>
+          <span class="badge badge-orange">NVMe / SATA</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔌</div>
+          <h3>Płyta główna</h3>
+          <p>Łączy wszystkie komponenty. Decyduje o kompatybilności procesora, RAM oraz slotach rozszerzeń.</p>
+          <span class="badge badge-blue">ATX / mITX</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Zasilacz (PSU)</h3>
+          <p>Dostarcza energię elektryczną dla wszystkich komponentów. Ważna jest jego sprawność (80 PLUS).</p>
+          <span class="badge badge-purple">80+ Gold</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="rodzaje">
+      <h2><span class="icon">💻</span> Rodzaje komputerów</h2>
+      <div class="section-line"></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🖥️</div>
+          <h3>Komputer stacjonarny</h3>
+          <p>Najwydajniejszy typ. Łatwy do rozbudowy, świetny do gier, pracy kreatywnej i programowania.</p>
+          <span class="badge badge-blue">Wysoka wydajność</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>Laptop</h3>
+          <p>Przenośny komputer z wbudowaną baterią. Idealny dla studentów i osób pracujących w podróży.</p>
+          <span class="badge badge-green">Mobilność</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">📟</div>
+          <h3>Mini PC</h3>
+          <p>Mały, energooszczędny komputer. Sprawdzi się w biurze, jako centrum multimedialne lub serwer domowy.</p>
+          <span class="badge badge-orange">Kompakt</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">🖱️</div>
+          <h3>All-in-One</h3>
+          <p>Komputer zintegrowany z monitorem. Brak kabli, minimalistyczny wygląd — idealny na biurko.</p>
+          <span class="badge badge-purple">Design</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="historia">
+      <h2><span class="icon">📅</span> Historia komputerów</h2>
+      <div class="section-line"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="year">1945</div>
+          <h3>ENIAC — pierwszy komputer elektroniczny</h3>
+          <p>Ważył 30 ton i zajmował całe piętro budynku. Wykonywał 5000 operacji na sekundę.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1971</div>
+          <h3>Intel 4004 — pierwszy mikroprocesor</h3>
+          <p>Cały procesor zmieścił się na jednym chipie. Zrewolucjonizował przemysł elektroniczny.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1981</div>
+          <h3>IBM PC — era komputerów osobistych</h3>
+          <p>IBM wprowadził komputer dla każdego. Powstał standard PC, który obowiązuje do dziś.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1984</div>
+          <h3>Apple Macintosh — GUI dla mas</h3>
+          <p>Pierwszy popularny komputer z graficznym interfejsem użytkownika i myszą.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2006</div>
+          <h3>Era wielordzeniowa</h3>
+          <p>Intel i AMD wprowadzają procesory dwurdzeniowe. Komputery zaczynają prawdziwie wielozadaniowe życie.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2020+</div>
+          <h3>Procesory ARM i AI</h3>
+          <p>Apple M1, AI w GPU, komputery kwantowe — nowa era obliczeń właśnie się zaczyna.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="parametry">
+      <h2><span class="icon">📊</span> Popularne parametry techniczne</h2>
+      <div class="section-line"></div>
+      <table class="specs-table">
+        <thead>
+          <tr>
+            <th>Parametr</th>
+            <th>Podstawowy</th>
+            <th>Średni</th>
+            <th>Zaawansowany</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Procesor</td>
+            <td>Intel i3 / Ryzen 3</td>
+            <td>Intel i5 / Ryzen 5</td>
+            <td>Intel i9 / Ryzen 9</td>
+          </tr>
+          <tr>
+            <td>RAM</td>
+            <td>8 GB</td>
+            <td>16 GB</td>
+            <td>32–64 GB</td>
+          </tr>
+          <tr>
+            <td>Dysk SSD</td>
+            <td>256 GB</td>
+            <td>512 GB – 1 TB</td>
+            <td>2 TB+</td>
+          </tr>
+          <tr>
+            <td>Karta graficzna</td>
+            <td>Zintegrowana</td>
+            <td>RTX 3060 / RX 6600</td>
+            <td>RTX 4090 / RX 7900</td>
+          </tr>
+          <tr>
+            <td>Przeznaczenie</td>
+            <td>Biuro, przeglądarka</td>
+            <td>Gry, praca kreatywna</td>
+            <td>4K gaming, AI, rendering</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="porady">
+      <h2><span class="icon">💡</span> Porady dla użytkowników</h2>
+      <div class="section-line"></div>
+      <div class="tips-grid">
+        <div class="tip">
+          <div class="tip-num">01</div>
+          <div>
+            <h4>Regularnie czyść komputer z kurzu</h4>
+            <p>Kurz blokuje chłodzenie i powoduje przegrzewanie. Czyść wnętrze co 6–12 miesięcy sprężonym powietrzem.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">02</div>
+          <div>
+            <h4>Twórz kopie zapasowe danych</h4>
+            <p>Zasada 3-2-1: trzy kopie, na dwóch nośnikach, jedna poza domem (np. w chmurze).</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">03</div>
+          <div>
+            <h4>Aktualizuj system operacyjny</h4>
+            <p>Aktualizacje łatają luki bezpieczeństwa. Włącz automatyczne aktualizacje, by zawsze być chroniony.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">04</div>
+          <div>
+            <h4>Używaj menedżera haseł</h4>
+            <p>Nie używaj tych samych haseł wszędzie. Programy jak Bitwarden przechowają je bezpiecznie.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">05</div>
+          <div>
+            <h4>Monitoruj temperaturę podzespołów</h4>
+            <p>Aplikacje takie jak HWMonitor pokazują temperatury CPU i GPU. Powyżej 90°C to sygnał alarmowy.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">06</div>
+          <div>
+            <h4>Wybieraj SSD zamiast HDD</h4>
+            <p>Dysk SSD przyspiesza uruchamianie systemu i ładowanie gier kilkukrotnie w porównaniu do HDD.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Stworzone z <span>&#10084;</span> dla miłośników technologii &nbsp;|&nbsp; Świat Komputerów &copy; 2026</p>
+  </footer>
+
+</body>
+</html>
